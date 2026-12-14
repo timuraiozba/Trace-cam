@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Trace Cam">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Trace Cam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:#111}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#overlay{position:absolute;left:50%;top:50%;max-width:none;transform-origin:0 0;pointer-events:none;opacity:.5;display:none;will-change:transform,opacity}
+#hint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:rgba(0,0,0,.55);padding:7px 13px;border-radius:999px;font-size:13px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 75%,rgba(0,0,0,0));transition:transform .25s,opacity .25s;display:none}
+body.hidebar #bar{transform:translateY(100%);opacity:0;pointer-events:none}
+.row{display:flex;align-items:center;gap:10px}
+.slider{margin:4px 4px 12px}
+.slider label{font-size:13px;opacity:.8;min-width:56px}
+.slider output{font-size:13px;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-10px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+.btns{justify-content:space-between;gap:4px}
+.btns button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;font-size:11px;padding:6px 0;border-radius:12px}
+.btns button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btns button.on{background:rgba(255,255,255,.18);color:#ffd84d}
+.btns button:active{background:rgba(255,255,255,.25)}
+#torchBtn{display:none}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#0d0d0d}
+.card{max-width:360px;text-align:center}
+.card h1{font-size:30px;letter-spacing:-.5px;margin-bottom:10px}
+.card p{font-size:15px;line-height:1.5;opacity:.75;margin-bottom:8px}
+.card ol{text-align:left;font-size:14px;line-height:1.55;opacity:.75;margin:14px 0 22px 20px}
+.big{display:inline-block;background:#ffd84d;color:#111;border:0;border-radius:14px;padding:15px 28px;font-size:17px;font-weight:600}
+#err{position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 60px);background:#3a1414;border:1px solid #7a2a2a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;display:none}
+#busy{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);font-size:15px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="cam" playsinline muted autoplay></video>
+  <img id="overlay" alt="">
+  <div id="hint">Drag to move · pinch to resize &amp; rotate</div>
+</div>
 
+<div id="bar">
+  <div class="row slider">
+    <label for="op">Opacity</label>
+    <input id="op" type="range" min="0" max="100" value="50">
+    <output id="opv">50%</output>
+  </div>
+  <div class="row btns">
+    <button id="photoBtn"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Photo</button>
+    <button id="modeBtn"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg><span id="modeLbl">Photo</span></button>
+    <button id="flipBtn"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7L3 12l5 5V7z"/><path d="M16 7l5 5-5 5V7z"/></svg>Flip</button>
+    <button id="lockBtn"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path id="shackle" d="M8 11V7a4 4 0 018 0"/></svg><span id="lockLbl">Lock</span></button>
+    <button id="torchBtn"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Light</button>
+    <button id="resetBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3"/><path d="M3 3v4h4"/></svg>Reset</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="card">
+    <h1>Trace Cam</h1>
+    <p>Trace any picture onto paper using your camera.</p>
+    <ol>
+      <li>Pick a photo.</li>
+      <li>Hold your phone (or prop it on a glass) above the paper so the back camera sees it.</li>
+      <li>Lower the opacity, line the picture up, tap <b>Lock</b>, and trace.</li>
+    </ol>
+    <button class="big" id="startBtn">Choose a photo</button>
+  </div>
+</div>
+
+<div id="err"></div>
+<div id="busy">Making outline…</div>
+<input id="file" type="file" accept="image/*" hidden>
+
+<script>
+const $ = id => document.getElementById(id);
+const video = $('cam'), ov = $('overlay'), stage = $('stage'), fileIn = $('file');
+let T = {x:0, y:0, s:1, r:0}, flip = 1, locked = false, loaded = false;
+let srcImg = null, srcURL = null, edgeAlpha = null, edgeW = 0, edgeH = 0, lineURLs = {};
+let mode = 0; const MODES = ['Photo', 'Outline', 'Red lines'];
+let stream = null, track = null, torchOn = false, wakeLock = null;
+
+/* ---------- camera ---------- */
+async function startCamera(){
+  if (stream) return;
+  const err = $('err');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    showErr('This browser can\'t open the camera here. Open the page directly in Safari or Chrome (it needs an https link).');
+    return;
+  }
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}
+    });
+    video.srcObject = stream;
+    await video.play().catch(()=>{});
+    track = stream.getVideoTracks()[0];
+    err.style.display = 'none';
+    try{
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (caps.torch) $('torchBtn').style.display = 'flex';
+    }catch(e){}
+  }catch(e){
+    const msg = (e && e.name === 'NotAllowedError')
+      ? 'Camera access was blocked. Allow the camera for this site in your browser settings, then reload. If you opened this inside another app, open it in Safari or Chrome instead.'
+      : 'Couldn\'t start the camera (' + (e && e.name || 'error') + '). Try opening the page directly in Safari or Chrome.';
+    showErr(msg);
+  }
+}
+function showErr(m){ const e=$('err'); e.textContent=m; e.style.display='block'; }
+
+async function keepAwake(){
+  try{ if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); }catch(e){}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && loaded) keepAwake();
+});
+
+/* ---------- photo ---------- */
+$('startBtn').onclick = () => fileIn.click();
+$('photoBtn').onclick = () => fileIn.click();
+fileIn.onchange = () => {
+  const f = fileIn.files && fileIn.files[0];
+  if (!f) return;
+  if (srcURL) URL.revokeObjectURL(srcURL);
+  srcURL = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    srcImg = img; edgeAlpha = null; lineURLs = {};
+    setMode(0);
+    ov.style.width = Math.round(Math.min(innerWidth, innerHeight) * 0.8) + 'px';
+    ov.style.display = 'block';
+    resetPos();
+    $('start').style.display = 'none';
+    $('bar').style.display = 'block';
+    loaded = true;
+    setLock(false);
+    startCamera(); keepAwake();
+    showHint('Drag to move · pinch to resize & rotate');
+  };
+  img.onerror = () => showErr('That file couldn\'t be opened as an image.');
+  img.src = srcURL;
+  fileIn.value = '';
+};
+
+/* ---------- outline (edge detection) ---------- */
+function computeEdges(){
+  const max = 1400;
+  let w = srcImg.naturalWidth, h = srcImg.naturalHeight;
+  const k = Math.min(1, max / Math.max(w, h));
+  w = Math.max(3, Math.round(w*k)); h = Math.max(3, Math.round(h*k));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(srcImg, 0, 0, w, h);
+  const p = ctx.getImageData(0, 0, w, h).data;
+  const g = new Float32Array(w*h);
+  for (let i=0, j=0; i<g.length; i++, j+=4) g[i] = 0.299*p[j] + 0.587*p[j+1] + 0.114*p[j+2];
+  // 3x3 blur to cut noise
+  const b = new Float32Array(w*h);
+  for (let y=1; y<h-1; y++) for (let x=1; x<w-1; x++){
+    const i = y*w + x;
+    b[i] = (g[i-w-1]+g[i-w]+g[i-w+1]+g[i-1]+g[i]+g[i+1]+g[i+w-1]+g[i+w]+g[i+w+1]) / 9;
+  }
+  // Sobel magnitude
+  const m = new Float32Array(w*h); let mx = 0;
+  for (let y=2; y<h-2; y++) for (let x=2; x<w-2; x++){
+    const i = y*w + x;
+    const gx = -b[i-w-1] - 2*b[i-1] - b[i+w-1] + b[i-w+1] + 2*b[i+1] + b[i+w+1];
+    const gy = -b[i-w-1] - 2*b[i-w] - b[i-w+1] + b[i+w-1] + 2*b[i+w] + b[i+w+1];
+    const v = Math.sqrt(gx*gx + gy*gy); m[i] = v; if (v > mx) mx = v;
+  }
+  // scale by the 96th percentile so it works on dark and bright photos alike
+  const bins = new Uint32Array(512); let n = 0;
+  for (let i=0; i<m.length; i++){ if (m[i] > 0){ bins[Math.min(511, (m[i]/mx*511)|0)]++; n++; } }
+  let acc = 0, ref = mx;
+  for (let i=0; i<512; i++){ acc += bins[i]; if (acc >= n*0.96){ ref = (i+1)/512*mx; break; } }
+  const a = new Uint8ClampedArray(w*h);
+  for (let i=0; i<m.length; i++){
+    const v = (m[i]/ref - 0.3) / 0.7;
+    a[i] = v <= 0 ? 0 : v >= 1 ? 255 : v*255;
+  }
+  edgeAlpha = a; edgeW = w; edgeH = h;
+}
+function lineImage(color){
+  if (lineURLs[color]) return lineURLs[color];
+  if (!edgeAlpha) computeEdges();
+  const c = document.createElement('canvas'); c.width = edgeW; c.height = edgeH;
+  const ctx = c.getContext('2d'); const out = ctx.createImageData(edgeW, edgeH); const o = out.data;
+  const [r,g,b] = color;
+  for (let i=0, j=0; i<edgeAlpha.length; i++, j+=4){ o[j]=r; o[j+1]=g; o[j+2]=b; o[j+3]=edgeAlpha[i]; }
+  ctx.putImageData(out, 0, 0);
+  return (lineURLs[color] = c.toDataURL('image/png'));
+}
+function setMode(n){
+  mode = n; $('modeLbl').textContent = MODES[n];
+  $('modeBtn').classList.toggle('on', n !== 0);
+  if (n === 0){ ov.src = srcURL; return; }
+  const busy = $('busy');
+  if (!edgeAlpha) busy.style.display = 'flex';
+  setTimeout(() => {
+    ov.src = lineImage(n === 1 ? [20,20,20] : [255,40,60]);
+    busy.style.display = 'none';
+  }, 30);
+}
+$('modeBtn').onclick = () => setMode((mode + 1) % MODES.length);
+
+/* ---------- opacity / flip / lock / torch / reset ---------- */
+const op = $('op');
+op.oninput = () => { ov.style.opacity = op.value/100; $('opv').textContent = op.value + '%'; };
+$('flipBtn').onclick = () => { flip *= -1; $('flipBtn').classList.toggle('on', flip < 0); render(); };
+function setLock(v){
+  locked = v; $('lockBtn').classList.toggle('on', v);
+  $('lockLbl').textContent = v ? 'Locked' : 'Lock';
+  $('shackle').setAttribute('d', v ? 'M8 11V7a4 4 0 018 0v4' : 'M8 11V7a4 4 0 018 0');
+  if (v) showHint('Locked · tap the screen to hide or show controls');
+  else document.body.classList.remove('hidebar');
+}
+$('lockBtn').onclick = () => setLock(!locked);
+$('torchBtn').onclick = async () => {
+  if (!track) return;
+  try{ torchOn = !torchOn; await track.applyConstraints({advanced:[{torch:torchOn}]}); $('torchBtn').classList.toggle('on', torchOn); }
+  catch(e){ torchOn = false; }
+};
+function resetPos(){ T = {x:0, y:0, s:1, r:0}; render(); }
+$('resetBtn').onclick = resetPos;
+
+let hintTimer;
+function showHint(t){ const h=$('hint'); h.textContent=t; h.style.opacity=1; clearTimeout(hintTimer); hintTimer=setTimeout(()=>h.style.opacity=0, 3200); }
+
+/* ---------- gestures: drag, pinch-zoom, rotate ---------- */
+function render(){
+  ov.style.transform = `translate(${T.x}px,${T.y}px) rotate(${T.r}rad) scale(${T.s*flip},${T.s}) translate(-50%,-50%)`;
+}
+const pts = new Map(); let g0 = null, tapStart = null;
+function begin(){ g0 = {t:{...T}, a:[...pts.values()].map(p => ({...p}))}; }
+stage.addEventListener('pointerdown', e => {
+  if (!loaded) return;
+  if (locked){ tapStart = {x:e.clientX, y:e.clientY, t:Date.now()}; return; }
+  stage.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); begin();
+});
+stage.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  const a = [...pts.values()];
+  if (!g0 || a.length !== g0.a.length) return;
+  if (a.length === 1){
+    T.x = g0.t.x + a[0].x - g0.a[0].x;
+    T.y = g0.t.y + a[0].y - g0.a[0].y;
+  } else {
+    const [p0,p1] = g0.a, [q0,q1] = a;
+    const d0 = Math.hypot(p1.x-p0.x, p1.y-p0.y) || 1, d1 = Math.hypot(q1.x-q0.x, q1.y-q0.y);
+    const dr = Math.atan2(q1.y-q0.y, q1.x-q0.x) - Math.atan2(p1.y-p0.y, p1.x-p0.x);
+    T.s = Math.min(20, Math.max(0.05, g0.t.s * d1/d0));
+    const k = T.s / g0.t.s;
+    T.r = g0.t.r + dr;
+    const cx = innerWidth/2, cy = innerHeight/2;
+    const m0x = (p0.x+p1.x)/2, m0y = (p0.y+p1.y)/2, m1x = (q0.x+q1.x)/2, m1y = (q0.y+q1.y)/2;
+    const vx = cx + g0.t.x - m0x, vy = cy + g0.t.y - m0y;
+    const cs = Math.cos(dr), sn = Math.sin(dr);
+    T.x = m1x + (vx*cs - vy*sn)*k - cx;
+    T.y = m1y + (vx*sn + vy*cs)*k - cy;
+  }
+  render();
+});
+function end(e){
+  if (locked && tapStart){
+    if (Math.hypot(e.clientX-tapStart.x, e.clientY-tapStart.y) < 12 && Date.now()-tapStart.t < 400)
+      document.body.classList.toggle('hidebar');
+    tapStart = null; return;
+  }
+  if (pts.delete(e.pointerId)) begin();
+}
+stage.addEventListener('pointerup', end);
+stage.addEventListener('pointercancel', end);
+document.addEventListener('gesturestart', e => e.preventDefault());
+</script>
+</body>
+</html>
